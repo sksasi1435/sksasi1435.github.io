@@ -32,7 +32,7 @@
     body {
       font-family: var(--font-sans);
       background-color: var(--bg-primary);
-      background-image: 
+      background-image:
         radial-gradient(rgba(38, 54, 71, 0.45) 1px, transparent 1px);
       background-size: 24px 24px;
       color: var(--text-primary);
@@ -255,6 +255,63 @@
       border-radius: 4px;
     }
 
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent-green);
+      transform: translateY(-2px);
+    }
+
+    .project-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-green);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.35;
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-bullets {
+      padding-left: 1.15rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-bullets li {
+      margin-bottom: 0.45rem;
+    }
+
+    .project-bullets strong {
+      color: var(--text-primary);
+    }
+
     /* Credentials & Education Two-Column */
     .two-col {
       display: grid;
@@ -334,6 +391,7 @@
       <nav>
         <ul>
           <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#credentials">Credentials</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -351,7 +409,8 @@
         Electronics and PCB Design Engineer specializing in multi-layer schematic capture, mixed-signal PCB layout, power electronics, and embedded IoT hardware. Experienced in taking industrial and automotive boards from initial architecture and component selection through DFM/DFA verification, Gerber generation, and hardware bring-up.
       </p>
       <div class="cta-group">
-        <a href="mailto:your.email@example.com" class="btn btn-primary">Get In Touch</a>
+        <a href="#projects" class="btn btn-primary">Explore Hardware Projects</a>
+        <a href="mailto:your.email@example.com" class="btn btn-secondary">Get In Touch</a>
         <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
         <a href="https://github.com/sksasi1435" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
       </div>
@@ -369,7 +428,7 @@
             <span class="tag">Altium Designer</span>
             <span class="tag">KiCad v10</span>
             <span class="tag">OrCAD Capture</span>
-            <span class="tag">4-Layer Stackups</span>
+            <span class="tag">4-Layer &amp; 6-Layer Stackups</span>
             <span class="tag">Rigid-Flex Design</span>
             <span class="tag">RF Impedance Matching</span>
             <span class="tag">DFM / DFA Setup</span>
@@ -381,7 +440,7 @@
           <div class="tag-list">
             <span class="tag">STM32G4 Series</span>
             <span class="tag">ESP32-WROOM</span>
-            <span class="tag">PIC16F</span>
+            <span class="tag">TI AM3358 &amp; PIC16F</span>
             <span class="tag">CAN Bus (SN65HVD230)</span>
             <span class="tag">OBD-II</span>
             <span class="tag">UART / SPI / I2C</span>
@@ -413,6 +472,144 @@
       </div>
     </section>
 
+    <!-- Featured Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>Featured Hardware Projects</h2>
+      </div>
+      <div class="projects-grid">
+
+        <!-- Project 1 (New - LinkedIn/Drive) -->
+        <article class="project-card">
+          <div>
+            <div class="project-meta">ALTIUM DESIGNER • 6-LAYER • HIGH-SPEED DDR3</div>
+            <h3>Custom BeagleBone Black Rev C.3 PCB (6-Layer)</h3>
+            <p>High-density 6-layer single-board computer recreation engineered around the TI AM3358 Sitara processor and DDR3 memory subsystem.</p>
+            <ul class="project-bullets">
+              <li><strong>High-Speed Routing:</strong> Implemented dedicated power/ground planes, length-matched DDR3 memory interfaces, and controlled-impedance routing.</li>
+              <li><strong>Power &amp; DFM:</strong> Designed multi-rail PMIC power distribution with dense decoupling networks verified against JLCPCB 6-layer rules.</li>
+            </ul>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Altium</span>
+            <span class="tag">6-Layer PCB</span>
+            <span class="tag">TI AM3358</span>
+            <span class="tag">DDR3</span>
+          </div>
+        </article>
+
+        <!-- Project 2 (Restored) -->
+        <article class="project-card">
+          <div>
+            <div class="project-meta">ALTIUM DESIGNER • 4-LAYER • RF &amp; CAN</div>
+            <h3>Industrial IoT Generator Monitoring &amp; Control PCB</h3>
+            <p>Compact 4-layer telemetry and remote actuation board designed for industrial generator diagnostics.</p>
+            <ul class="project-bullets">
+              <li><strong>Core Architecture:</strong> Built around an ESP32-WROOM-32E and cellular modem with SN65HVD230 CAN transceiver for engine controller comms.</li>
+              <li><strong>Power &amp; RF:</strong> Engineered a 12V–34V DC wide-input supply stage, controlled-impedance antenna matching traces, and automated assembly fiducials.</li>
+            </ul>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Altium</span>
+            <span class="tag">ESP32</span>
+            <span class="tag">CAN Bus</span>
+            <span class="tag">4-Layer</span>
+          </div>
+        </article>
+
+        <!-- Project 3 (Restored) -->
+        <article class="project-card">
+          <div>
+            <div class="project-meta">MIXED-SIGNAL • HIGH-VOLTAGE ISOLATION</div>
+            <h3>Modular Solar Inverter &amp; Inbuilt IoT Gateway</h3>
+            <p>Split-board inverter architecture separating high-power switching from low-voltage control and IoT telemetry.</p>
+            <ul class="project-bullets">
+              <li><strong>Control &amp; Gate Drive:</strong> Powered by an STM32G474RET6 MCU paired with SG3525AN PWM control and IR2110PBF gate drivers.</li>
+              <li><strong>Sensing &amp; Safety:</strong> Designed isolated ground domains alongside grid/PV voltage and current sensing networks.</li>
+            </ul>
+          </div>
+          <div class="tag-list">
+            <span class="tag">STM32G4</span>
+            <span class="tag">Power Electronics</span>
+            <span class="tag">Isolation</span>
+          </div>
+        </article>
+
+        <!-- Project 4 (Restored) -->
+        <article class="project-card">
+          <div>
+            <div class="project-meta">KICAD V10 • ANALOG &amp; SMPS CONTROL</div>
+            <h3>12V / 10A Automatic Generator Battery Charger</h3>
+            <p>Standalone, firmware-free 12V 10A battery charger built for high reliability and cost-effective manufacturing.</p>
+            <ul class="project-bullets">
+              <li><strong>Power Stage:</strong> Utilizes a KBPC3510 bridge rectifier, UC3842AN current-mode PWM controller, and LM358 sensing loop.</li>
+              <li><strong>Protection:</strong> Implemented an automatic full-charge cutoff circuit driving a JQC-3FF-012-1Z relay to prevent overcharging.</li>
+            </ul>
+          </div>
+          <div class="tag-list">
+            <span class="tag">KiCad v10</span>
+            <span class="tag">UC3842</span>
+            <span class="tag">Analog Control</span>
+          </div>
+        </article>
+
+        <!-- Project 5 (Restored) -->
+        <article class="project-card">
+          <div>
+            <div class="project-meta">AUTOMOTIVE TELEMETRY • GPS &amp; OBD-II</div>
+            <h3>Vehicle Fuel Level &amp; GPS Tracking System</h3>
+            <p>Real-time fleet monitoring hardware engineered for Indian commercial vehicle diagnostics.</p>
+            <ul class="project-bullets">
+              <li><strong>Vehicle Integration:</strong> Designed direct hardware interfacing with OBD-II and CAN bus ports to extract fuel telemetry and engine status.</li>
+            </ul>
+          </div>
+          <div class="tag-list">
+            <span class="tag">OBD-II</span>
+            <span class="tag">CAN Bus</span>
+            <span class="tag">GPS Tracking</span>
+          </div>
+        </article>
+
+        <!-- Project 6 (New - LinkedIn/Drive) -->
+        <article class="project-card">
+          <div>
+            <div class="project-meta">ALTIUM DESIGNER • SCHEMATIC TO GERBER</div>
+            <h3>ESP32 DevKit V1 Hardware Recreation</h3>
+            <p>Complete schematic capture and 2-layer PCB layout recreating the ESP32-WROOM-32 development platform from reference hardware specifications.</p>
+            <ul class="project-bullets">
+              <li><strong>USB &amp; Auto-Program:</strong> Integrated CP2102 USB-to-UART bridge with auto-reset transistor logic, 3.3V LDO regulation, and RF antenna keep-out zones.</li>
+              <li><strong>DFM Outputs:</strong> Executed full DRC checks and generated production-ready Gerber files, NC drill data, and structured BOMs.</li>
+            </ul>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Altium</span>
+            <span class="tag">ESP32</span>
+            <span class="tag">USB-UART</span>
+            <span class="tag">Gerber &amp; BOM</span>
+          </div>
+        </article>
+
+        <!-- Project 7 (Restored) -->
+        <article class="project-card">
+          <div>
+            <div class="project-meta">EMBEDDED PLATFORMS • MULTILAYER</div>
+            <h3>Custom Carrier &amp; Development Boards</h3>
+            <p>End-to-end schematic capture, footprint library creation, and PCB routing for custom prototyping hardware.</p>
+            <ul class="project-bullets">
+              <li><strong>Raspberry Pi Carrier Board:</strong> Custom multilayer interface board for peripheral expansion.</li>
+              <li><strong>PIC16F877A Dev Board:</strong> Open-source hardware platform built for rapid embedded testing.</li>
+            </ul>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Raspberry Pi</span>
+            <span class="tag">PIC16F877A</span>
+            <span class="tag">Prototyping</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
     <!-- Certifications & Education -->
     <section id="credentials">
       <div class="section-header">
@@ -420,6 +617,10 @@
       </div>
       <div class="two-col">
         <div class="info-box">
+          <div class="info-item">
+            <h4>Masters in PCB Design</h4>
+            <span>Pumo Technovation • OrCAD Capture, Custom Footprints &amp; Rigid-Flex Design</span>
+          </div>
           <div class="info-item">
             <h4>Altium Designer Certification</h4>
             <span>Basic PCB Design, Schematic Capture &amp; Layout</span>
