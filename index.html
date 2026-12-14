@@ -3,392 +3,500 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sasikaran K | PCB Design &amp; Hardware Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>Sasikaran K | Hardware &amp; PCB Design Engineer</title>
   <style>
     :root {
-      --bg-primary: #0b0f14;
-      --bg-secondary: #111720;
-      --bg-card: #151d28;
-      --border: #263647;
-      --text-primary: #f0f4f8;
-      --text-secondary: #9fb3c8;
-      --accent-green: #10b981;
-      --accent-green-dim: rgba(16, 185, 129, 0.12);
-      --accent-blue: #38bdf8;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-hover: #1e293b;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.15);
+      --secondary: #38bdf8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-primary);
-      background-image: radial-gradient(rgba(38, 54, 71, 0.45) 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: var(--text-primary);
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
 
-    /* Navigation */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .pcb-bg {
+      background-image: 
+        radial-gradient(var(--border) 1px, transparent 1px),
+        radial-gradient(var(--border) 1px, var(--bg) 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 15, 20, 0.85);
+      background: rgba(11, 17, 32, 0.9);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-bar { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-    .brand { font-family: var(--font-mono); font-weight: 600; font-size: 1rem; color: var(--accent-green); letter-spacing: 0.02em; }
-    nav ul { display: flex; list-style: none; gap: 1.75rem; font-size: 0.9rem; color: var(--text-secondary); }
-    nav a:hover { color: var(--accent-green); }
 
-    /* Hero */
-    .hero { padding: 5.5rem 0 4rem; border-bottom: 1px solid var(--border); }
-    .status-badge {
-      display: inline-flex;
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
       align-items: center;
       gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--accent-green);
-      background: var(--accent-green-dim);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero {
+      padding: 5rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
       padding: 0.35rem 0.85rem;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
       margin-bottom: 1.25rem;
     }
-    .status-dot { width: 8px; height: 8px; background: var(--accent-green); border-radius: 50%; }
-    .hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
-    .hero-subtitle { font-family: var(--font-mono); font-size: 1.1rem; color: var(--accent-blue); margin-bottom: 1.25rem; }
-    .hero p { max-width: 720px; color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 2rem; }
-    .cta-group { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.7rem 1.35rem;
-      border-radius: 6px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: all 0.2s ease;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.2s;
     }
-    .btn-primary { background: var(--accent-green); color: #062118; font-weight: 600; }
-    .btn-primary:hover { background: #34d399; }
-    .btn-secondary { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary); }
-    .btn-secondary:hover { border-color: var(--accent-green); color: var(--accent-green); }
 
-    /* Sections */
-    section { padding: 4.25rem 0; border-bottom: 1px solid var(--border); }
-    .section-header { margin-bottom: 2.25rem; }
-    .section-header h2 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.01em; }
-    .section-header p { color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.35rem; }
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+    }
 
-    /* Skills Grid */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    .skill-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem; }
-    .skill-card h3 { font-family: var(--font-mono); font-size: 0.95rem; color: var(--accent-blue); margin-bottom: 1rem; }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .skill-card h3 {
+      color: var(--accent);
+      font-size: 1.05rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
     .tag {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
+      background: #1e293b;
+      color: #e2e8f0;
       padding: 0.3rem 0.65rem;
-      border-radius: 4px;
+      border-radius: 6px;
+      font-size: 0.82rem;
     }
 
-    /* Projects Grid */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
     .project-card {
-      background: var(--bg-card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.65rem;
+      border-radius: 12px;
+      padding: 1.6rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .project-card:hover { border-color: var(--accent-green); transform: translateY(-2px); }
-    .project-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-green); margin-bottom: 0.5rem; }
-    .project-card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; line-height: 1.35; }
-    .project-card p { color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 1rem; }
-    .project-bullets { padding-left: 1.15rem; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem; }
-    .project-bullets li { margin-bottom: 0.45rem; }
-    .project-bullets strong { color: var(--text-primary); }
 
-    /* Contact / Footer */
-    .contact-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 2.25rem; text-align: center; }
-    .contact-box h2 { font-size: 1.6rem; margin-bottom: 0.6rem; }
-    .contact-box p { color: var(--text-secondary); max-width: 560px; margin: 0 auto 1.5rem; }
-    .contact-box .cta-group { justify-content: center; }
-    footer { padding: 2rem 0; text-align: center; font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-secondary); }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      font-size: 0.8rem;
+      color: var(--secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--text);
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .spec-pill {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--secondary);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .project-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 3rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-links a:hover {
+      color: var(--accent);
+    }
 
     @media (max-width: 640px) {
-      nav ul { gap: 1rem; font-size: 0.82rem; }
-      .hero { padding: 3.75rem 0 3rem; }
+      nav { display: none; }
+      .hero { padding: 3.5rem 0 3rem; }
     }
   </style>
 </head>
-<body>
+<body class="pcb-bg">
+
   <header>
-    <div class="container nav-bar">
-      <a href="#" class="brand">SASIKARAN.K // PCB</a>
+    <div class="nav-container">
+      <a href="#" class="logo"><span>//</span> SASIKARAN K</a>
       <nav>
-        <ul>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+        <a href="#skills">Core Skills</a>
+        <a href="#projects">Engineering Projects</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
+  <main class="container">
     <section class="hero">
-      <div class="container">
-        <div class="status-badge">
-          <span class="status-dot"></span> PCB Design &amp; Embedded Hardware Engineer
-        </div>
-        <h1>Sasikaran K</h1>
-        <div class="hero-subtitle">Multi-Layer PCB Layout • High-Speed Routing • Power Electronics</div>
-        <p>
-          Electronics and PCB Design Engineer specializing in multi-layer schematic capture, mixed-signal PCB layout, power electronics, and embedded IoT hardware. Experienced in taking industrial and automotive boards from initial architecture and component selection through DFM/DFA verification, Gerber generation, and hardware bring-up.
-        </p>
-        <div class="cta-group">
-          <a href="#projects" class="btn btn-primary">Explore Hardware Projects</a>
-          <a href="mailto:sksasi1435@gmail.com" class="btn btn-secondary">Get In Touch</a>
-          <a href="https://www.linkedin.com/in/sk-sasi-83a154264/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
-          <a href="https://github.com/sksasi1435" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
-        </div>
+      <div class="badge">Electronics &amp; PCB Design Engineer</div>
+      <h1>Designing Production-Ready Multi-Layer Hardware &amp; Embedded Systems</h1>
+      <p>
+        Specializing in schematic capture, custom component footprint creation, controlled-impedance multi-layer PCB layout, DFM verification, and value-engineered BOM optimization using Altium Designer and KiCad.
+      </p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">Explore LinkedIn Projects</a>
+        <a href="https://github.com/sksasi1435" target="_blank" rel="noopener" class="btn btn-outline">GitHub Profile</a>
+        <a href="https://www.linkedin.com/in/sk-sasi-83a154264/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn Profile</a>
       </div>
     </section>
 
-    <!-- Technical Skills -->
     <section id="skills">
-      <div class="container">
-        <div class="section-header">
-          <h2>Technical Stack</h2>
-          <p>Core ECAD tools, layout methodologies, and embedded hardware interfaces.</p>
+      <h2 class="section-title">Technical Competencies</h2>
+      <p class="section-subtitle">End-to-end hardware engineering workflow from concept schematic to fabrication deliverables.</p>
+      
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>EDA &amp; Layout Tools</h3>
+          <div class="skill-tags">
+            <span class="tag">Altium Designer</span>
+            <span class="tag">KiCad</span>
+            <span class="tag">Custom Footprints &amp; 3D Models</span>
+            <span class="tag">Gerber &amp; NC Drill Generation</span>
+          </div>
         </div>
-        <div class="skills-grid">
-          <div class="skill-card">
-            <h3>ECAD &amp; Layout</h3>
-            <div class="tag-list">
-              <span class="tag">Altium Designer</span>
-              <span class="tag">KiCad v10</span>
-              <span class="tag">OrCAD Capture</span>
-              <span class="tag">4-Layer &amp; 6-Layer Stackups</span>
-              <span class="tag">Rigid-Flex Design</span>
-              <span class="tag">RF Impedance Matching</span>
-              <span class="tag">DFM / DFA Setup</span>
-            </div>
+
+        <div class="skill-card">
+          <h3>PCB Architecture</h3>
+          <div class="skill-tags">
+            <span class="tag">2 to 6-Layer Stackups</span>
+            <span class="tag">Controlled Impedance (50Ω/90Ω/120Ω)</span>
+            <span class="tag">High-Speed Routing</span>
+            <span class="tag">DFM / DFA Compliance</span>
           </div>
-          <div class="skill-card">
-            <h3>MCUs &amp; Buses</h3>
-            <div class="tag-list">
-              <span class="tag">STM32G4 Series</span>
-              <span class="tag">ESP32-WROOM</span>
-              <span class="tag">TI AM3358 &amp; PIC16F</span>
-              <span class="tag">CAN Bus (SN65HVD230)</span>
-              <span class="tag">OBD-II</span>
-              <span class="tag">UART / SPI / I2C</span>
-            </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Hardware &amp; Power Systems</h3>
+          <div class="skill-tags">
+            <span class="tag">SMPS &amp; Gate Drivers</span>
+            <span class="tag">CAN / USB / UART / SPI / I2C</span>
+            <span class="tag">Cellular &amp; RF Layout</span>
+            <span class="tag">Hardware Fault Protection</span>
           </div>
-          <div class="skill-card">
-            <h3>Power &amp; Mixed-Signal</h3>
-            <div class="tag-list">
-              <span class="tag">SMPS &amp; Buck Converters</span>
-              <span class="tag">Gate Drivers (IR2110)</span>
-              <span class="tag">PWM Control (UC3842 / SG3525)</span>
-              <span class="tag">Current Sensing (ACS712)</span>
-              <span class="tag">High-Voltage Isolation</span>
-              <span class="tag">BOM Cost Optimization</span>
-            </div>
-          </div>
-          <div class="skill-card">
-            <h3>Fabrication &amp; Bring-Up</h3>
-            <div class="tag-list">
-              <span class="tag">Gerber &amp; NC Drill</span>
-              <span class="tag">ViewMate Verification</span>
-              <span class="tag">Custom IPC Footprints</span>
-              <span class="tag">3D STEP Modeling</span>
-              <span class="tag">DSO / Logic Analysis</span>
-              <span class="tag">Cellular &amp; GPS Telemetry</span>
-            </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Sourcing &amp; Verification</h3>
+          <div class="skill-tags">
+            <span class="tag">Multi-Vendor BOM Costing</span>
+            <span class="tag">DigiKey / Mouser / Local Sourcing</span>
+            <span class="tag">Bench Bring-Up &amp; Testing</span>
+            <span class="tag">IPC Standards</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Featured Projects (LinkedIn Projects Only) -->
     <section id="projects">
-      <div class="container">
-        <div class="section-header">
-          <h2>Featured Hardware Projects</h2>
-          <p>End-to-end schematic capture, multi-layer PCB routing, and production deliverables.</p>
-        </div>
-        <div class="projects-grid">
-          <!-- Project 1 -->
-          <article class="project-card">
-            <div>
-              <div class="project-meta">ALTIUM DESIGNER • 4-LAYER • RF &amp; CAN</div>
-              <h3>Industrial IoT Generator Monitoring &amp; Control PCB</h3>
-              <p>Compact 4-layer telemetry and remote actuation board designed for industrial generator diagnostics.</p>
-              <ul class="project-bullets">
-                <li><strong>Core Architecture:</strong> Built around an ESP32-WROOM-32E and cellular modem with SN65HVD230 CAN transceiver for engine controller comms.</li>
-                <li><strong>Power &amp; RF:</strong> Engineered a 12V–34V DC wide-input supply stage, controlled-impedance antenna matching traces, and automated assembly fiducials.</li>
-              </ul>
-            </div>
-            <div class="tag-list">
-              <span class="tag">Altium</span>
-              <span class="tag">ESP32</span>
-              <span class="tag">CAN Bus</span>
-              <span class="tag">4-Layer</span>
-            </div>
-          </article>
+      <h2 class="section-title">LinkedIn Engineering Projects</h2>
+      <p class="section-subtitle">Selected hardware and PCB layout builds documented on LinkedIn.</p>
 
-          <!-- Project 2 -->
-          <article class="project-card">
-            <div>
-              <div class="project-meta">MIXED-SIGNAL • HIGH-VOLTAGE ISOLATION</div>
-              <h3>Modular Solar Inverter &amp; Inbuilt IoT Gateway</h3>
-              <p>Split-board inverter architecture separating high-power switching from low-voltage control and IoT telemetry.</p>
-              <ul class="project-bullets">
-                <li><strong>Control &amp; Gate Drive:</strong> Powered by an STM32G474RET6 MCU paired with SG3525AN PWM control and IR2110PBF gate drivers.</li>
-                <li><strong>Sensing &amp; Safety:</strong> Designed isolated ground domains alongside grid/PV voltage and current sensing networks.</li>
-              </ul>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="project-meta"><span>6-Layer High-Speed PCB</span><span>Altium / KiCad</span></div>
+            <h3>BeagleBone Black Rev C.3 Board</h3>
+            <p>Full 6-layer high-density interconnect PCB replication featuring processor fanout, DDR3 memory routing, power management, and length-matched differential pairs.</p>
+            <div class="project-specs">
+              <span class="spec-pill">6-Layer Stackup</span>
+              <span class="spec-pill">BGA Fanout</span>
+              <span class="spec-pill">Impedance Control</span>
             </div>
-            <div class="tag-list">
-              <span class="tag">STM32G4</span>
-              <span class="tag">Power Electronics</span>
-              <span class="tag">Isolation</span>
-            </div>
-          </article>
-
-          <!-- Project 3 -->
-          <article class="project-card">
-            <div>
-              <div class="project-meta">KICAD V10 • ANALOG &amp; SMPS CONTROL</div>
-              <h3>12V / 10A Automatic Generator Battery Charger</h3>
-              <p>Standalone, firmware-free 12V 10A battery charger built for high reliability and cost-effective manufacturing.</p>
-              <ul class="project-bullets">
-                <li><strong>Power Stage:</strong> Utilizes a KBPC3510 bridge rectifier, UC3842AN current-mode PWM controller, and LM358 sensing loop.</li>
-                <li><strong>Protection:</strong> Implemented an automatic full-charge cutoff circuit driving a JQC-3FF-012-1Z relay to prevent overcharging.</li>
-              </ul>
-            </div>
-            <div class="tag-list">
-              <span class="tag">KiCad v10</span>
-              <span class="tag">UC3842</span>
-              <span class="tag">Analog Control</span>
-            </div>
-          </article>
-
-          <!-- Project 4 -->
-          <article class="project-card">
-            <div>
-              <div class="project-meta">AUTOMOTIVE TELEMETRY • GPS &amp; OBD-II</div>
-              <h3>Vehicle Fuel Level &amp; GPS Tracking System</h3>
-              <p>Real-time fleet monitoring hardware engineered for Indian commercial vehicle diagnostics.</p>
-              <ul class="project-bullets">
-                <li><strong>Vehicle Integration:</strong> Designed direct hardware interfacing with OBD-II and CAN bus ports to extract fuel telemetry and engine status.</li>
-                <li><strong>Live Telemetry:</strong> Integrated dual-function cellular/GPS connectivity for live web dashboard tracking.</li>
-              </ul>
-            </div>
-            <div class="tag-list">
-              <span class="tag">OBD-II</span>
-              <span class="tag">CAN Bus</span>
-              <span class="tag">GPS Tracking</span>
-            </div>
-          </article>
-
-          <!-- Project 5 -->
-          <article class="project-card">
-            <div>
-              <div class="project-meta">EMBEDDED PLATFORMS • MULTILAYER</div>
-              <h3>Custom Carrier &amp; Development Boards</h3>
-              <p>End-to-end schematic capture, footprint library creation, and PCB routing for custom prototyping hardware.</p>
-              <ul class="project-bullets">
-                <li><strong>Raspberry Pi Carrier Board:</strong> Custom multilayer interface board for peripheral expansion.</li>
-                <li><strong>PIC16F877A Dev Board:</strong> Open-source hardware platform built for rapid embedded testing.</li>
-              </ul>
-            </div>
-            <div class="tag-list">
-              <span class="tag">Raspberry Pi</span>
-              <span class="tag">PIC16F877A</span>
-              <span class="tag">Prototyping</span>
-            </div>
-          </article>
-
-          <!-- Project 6 -->
-          <article class="project-card">
-            <div>
-              <div class="project-meta">ALTIUM DESIGNER • POWER MANAGEMENT</div>
-              <h3>Li-Po Battery Charging &amp; Protection Circuit</h3>
-              <p>Dedicated single-cell Li-Po battery charger and protection module engineered for portable embedded systems.</p>
-              <ul class="project-bullets">
-                <li><strong>Charging Architecture:</strong> Designed around the TP4056 linear Li-Ion/Li-Po charger IC with programmable charge current and status LEDs.</li>
-                <li><strong>Battery Safety:</strong> Integrated over-charge, over-discharge, and short-circuit protection with compact 2-layer thermal relief layout.</li>
-              </ul>
-            </div>
-            <div class="tag-list">
-              <span class="tag">Altium</span>
-              <span class="tag">TP4056</span>
-              <span class="tag">Li-Po Protection</span>
-              <span class="tag">2-Layer</span>
-            </div>
-          </article>
-
-          <!-- Project 7 -->
-          <article class="project-card">
-            <div>
-              <div class="project-meta">EMBEDDED IOT • SENSORS &amp; VISION</div>
-              <h3>Early Crop Disease Prediction Using Bio-Signals</h3>
-              <p>Multi-sensor agricultural monitoring system combining plant bio-signals with real-time leaf imaging for early disease detection.</p>
-              <ul class="project-bullets">
-                <li><strong>Multi-Sensor Acquisition:</strong> Interfaced soil moisture, pH, temperature, and humidity sensors with an embedded microcontroller platform.</li>
-                <li><strong>Vision Integration:</strong> Paired a real-time camera module with bio-signal telemetry to identify early-stage crop stress and infection.</li>
-              </ul>
-            </div>
-            <div class="tag-list">
-              <span class="tag">Embedded IoT</span>
-              <span class="tag">Bio-Signals</span>
-              <span class="tag">Sensors</span>
-              <span class="tag">Camera Module</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-      <div class="container">
-        <div class="contact-box">
-          <h2>Let's Build Hardware Together</h2>
-          <p>Open to discussing PCB layout, mixed-signal board design, schematic reviews, and embedded hardware projects.</p>
-          <div class="cta-group">
-            <a href="mailto:sksasi1435@gmail.com" class="btn btn-primary">sksasi1435@gmail.com</a>
-            <a href="https://www.linkedin.com/in/sk-sasi-83a154264/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn Profile</a>
-            <a href="https://github.com/sksasi1435" target="_blank" rel="noopener" class="btn btn-secondary">GitHub (@sksasi1435)</a>
           </div>
-        </div>
+          <a href="https://www.linkedin.com/in/sk-sasi-83a154264/" target="_blank" rel="noopener" class="project-link">View on LinkedIn &rarr;</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-meta"><span>4-Layer Telemetry</span><span>IoT &amp; Automotive</span></div>
+            <h3>4-Layer IoT, CAN &amp; Cellular Telemetry PCB</h3>
+            <p>Compact 100mm &times; 50.7mm industrial telemetry controller integrating ESP32-WROOM-32E, 4G LTE modem, SN65HVD230 CAN transceiver, DS3231 RTC, and 50&Omega;/90&Omega;/120&Omega; controlled impedance.</p>
+            <div class="project-specs">
+              <span class="spec-pill">4-Layer</span>
+              <span class="spec-pill">ESP32 + LTE</span>
+              <span class="spec-pill">CAN Bus</span>
+            </div>
+          </div>
+          <a href="https://www.linkedin.com/in/sk-sasi-83a154264/" target="_blank" rel="noopener" class="project-link">View on LinkedIn &rarr;</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-meta"><span>Power Electronics</span><span>3 kW Inverter</span></div>
+            <h3>3 kW Grid-Connected Solar Hybrid Inverter</h3>
+            <p>High-power inverter control board built around STM32G474RET6, IR2110PBF gate drivers, SG3525AN/UC3843AN PWM controllers, ACS712 current sensing, and LM393D hardware overcurrent protection.</p>
+            <div class="project-specs">
+              <span class="spec-pill">STM32G474</span>
+              <span class="spec-pill">Gate Drivers</span>
+              <span class="spec-pill">Hardware Protection</span>
+            </div>
+          </div>
+          <a href="https://www.linkedin.com/in/sk-sasi-83a154264/" target="_blank" rel="noopener" class="project-link">View on LinkedIn &rarr;</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-meta"><span>Embedded Security</span><span>24V Industrial</span></div>
+            <h3>Biometric &amp; RFID Access Control PCB</h3>
+            <p>24V, 1.5A multi-modal access controller supporting optical fingerprint sensing, non-BGA camera interface, RC522 RFID, touch display, audio output, and reverse-polarity protection.</p>
+            <div class="project-specs">
+              <span class="spec-pill">24V Input</span>
+              <span class="spec-pill">Non-BGA Interface</span>
+              <span class="spec-pill">RFID &amp; Biometric</span>
+            </div>
+          </div>
+          <a href="https://www.linkedin.com/in/sk-sasi-83a154264/" target="_blank" rel="noopener" class="project-link">View on LinkedIn &rarr;</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-meta"><span>Analog Power</span><span>Firmware-Free</span></div>
+            <h3>12V 10A SMPS Battery Charger with Auto-Cutoff</h3>
+            <p>Pure-hardware switching power supply and battery charger using UC3842AN PWM controller, KBPC3510 bridge rectification, and LM358 comparator-driven relay auto-cutoff.</p>
+            <div class="project-specs">
+              <span class="spec-pill">UC3842AN</span>
+              <span class="spec-pill">12V / 10A</span>
+              <span class="spec-pill">LM358 Auto-Cutoff</span>
+            </div>
+          </div>
+          <a href="https://www.linkedin.com/in/sk-sasi-83a154264/" target="_blank" rel="noopener" class="project-link">View on LinkedIn &rarr;</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-meta"><span>2-Layer Dev Board</span><span>RF &amp; USB</span></div>
+            <h3>ESP32 DevKit V1 Custom Hardware Design</h3>
+            <p>Custom development board layout featuring USB-to-UART bridge, auto-program transistor logic, LDO voltage regulation, and RF keep-out zone optimization.</p>
+            <div class="project-specs">
+              <span class="spec-pill">2-Layer PCB</span>
+              <span class="spec-pill">RF Keep-Out</span>
+              <span class="spec-pill">Auto-Boot Logic</span>
+            </div>
+          </div>
+          <a href="https://www.linkedin.com/in/sk-sasi-83a154264/" target="_blank" rel="noopener" class="project-link">View on LinkedIn &rarr;</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-meta"><span>Automotive IoT</span><span>OBD-II / GPS</span></div>
+            <h3>Vehicle OBD-II &amp; Fuel Telemetry Hardware</h3>
+            <p>Vehicle diagnostic and fuel-level monitoring interface combining CAN/OBD-II protocol transceivers with integrated GNSS/cellular tracking and ruggedized automotive power filtering.</p>
+            <div class="project-specs">
+              <span class="spec-pill">OBD-II / CAN</span>
+              <span class="spec-pill">GNSS + Cellular</span>
+              <span class="spec-pill">Load-Dump Protection</span>
+            </div>
+          </div>
+          <a href="https://www.linkedin.com/in/sk-sasi-83a154264/" target="_blank" rel="noopener" class="project-link">View on LinkedIn &rarr;</a>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      © 2026 Sasikaran K • Designed &amp; Engineered for Hardware
+  <footer id="contact" class="container">
+    <div class="contact-links">
+      <a href="https://github.com/sksasi1435" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/sk-sasi-83a154264/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
+    <p>&copy; 2026 Sasikaran K &mdash; Hardware &amp; PCB Design Portfolio</p>
   </footer>
+
 </body>
 </html>
